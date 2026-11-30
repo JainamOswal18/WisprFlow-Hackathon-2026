@@ -185,13 +185,17 @@ export async function pickVoice(lang: string): Promise<SpeechSynthesisVoice | nu
 }
 
 let currentAudio: HTMLAudioElement | null = null;
+let finishCurrent: (() => void) | null = null;
 
+/** Stops any speech and lets whoever was waiting on it carry on. */
 export function stopSpeaking() {
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (currentAudio) {
     currentAudio.pause();
     currentAudio = null;
   }
+  finishCurrent?.();
+  finishCurrent = null;
 }
 
 /** Speaks with the device voice. Resolves when finished (or after a safety timeout). */
@@ -224,11 +228,13 @@ export async function playAudio(blob: Blob): Promise<void> {
   currentAudio = audio;
   try {
     await new Promise<void>((resolve, reject) => {
+      finishCurrent = resolve;
       audio.onended = () => resolve();
       audio.onerror = () => reject(new Error("audio playback failed"));
       audio.play().catch(reject);
     });
   } finally {
+    finishCurrent = null;
     URL.revokeObjectURL(url);
     if (currentAudio === audio) currentAudio = null;
   }

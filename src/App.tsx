@@ -123,7 +123,7 @@ export default function App() {
     }
     setAnswer(out);
     setAsking("idle");
-    await speak(out.line, settings.lang, settings.cloudVoice);
+    await speak(out.line, settings.lang, !settings.phoneVoice);
   };
 
   const startAsk = async () => {
@@ -284,7 +284,7 @@ export default function App() {
               {caption(answer.line, settings.lang)}
             </p>
             <div className="answer-actions">
-              <button className="btn ghost small" onClick={() => speak(answer.line, settings.lang, settings.cloudVoice)}>
+              <button className="btn ghost small" onClick={() => speak(answer.line, settings.lang, !settings.phoneVoice)}>
                 Play again
               </button>
               {answer.leads?.length === 1 && (
@@ -409,7 +409,7 @@ function LeadDetail({ lead, settings, onBack, onChange, onDelete }: { lead: Lead
         <span className="engine-chip">{lead.visits > 1 ? `${lead.visits} visits` : "1 visit"}</span>
       </header>
       <div className="detail-actions">
-        <button className="btn primary" onClick={() => speak(recap, settings.lang, settings.cloudVoice)}>
+        <button className="btn primary" onClick={() => speak(recap, settings.lang, !settings.phoneVoice)}>
           {Icon.speaker(20)} Play recap
         </button>
         {lead.phone && (
@@ -534,7 +534,7 @@ function SettingsSheet({
           </div>
           <div>
             <dt>Spoken replies</dt>
-            <dd>{settings.cloudVoice && cfg?.tts.keySet ? <span className="ok">ElevenLabs voice</span> : "Phone voice"}</dd>
+            <dd>{!settings.phoneVoice && cfg?.tts.keySet ? <span className="ok">ElevenLabs voice</span> : "Phone voice"}</dd>
           </div>
           <div>
             <dt>Listening with</dt>
@@ -552,7 +552,7 @@ function SettingsSheet({
         </label>
         {cfg?.tts.keySet && (
           <label className="toggle">
-            <input type="checkbox" checked={settings.cloudVoice} onChange={(e) => onChange({ cloudVoice: e.target.checked })} />
+            <input type="checkbox" checked={!settings.phoneVoice} onChange={(e) => onChange({ phoneVoice: !e.target.checked })} />
             <span>Use the ElevenLabs voice for replies</span>
           </label>
         )}

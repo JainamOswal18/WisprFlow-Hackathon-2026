@@ -83,7 +83,7 @@ export default function Visit({ cfg, settings, demo, onSaved, onClose, onRestart
       abort();
       setPrompt(line);
       setPhase("speaking");
-      await speak(line, mode, settings.cloudVoice);
+      await speak(line, mode, !settings.phoneVoice);
       abort();
     };
 
@@ -275,6 +275,10 @@ export default function Visit({ cfg, settings, demo, onSaved, onClose, onRestart
       const dict = await loadDictionary();
       const res = await extract(applyDictionary(note, dict), today);
       abort();
+      // Names fixed on earlier visits are fixed again, whichever script the transcript used.
+      const fix = (v: string | null) => (v && dict[v.trim().toLowerCase()]) || v;
+      res.card.shop = fix(res.card.shop);
+      res.card.contact = fix(res.card.contact);
       setCard(res.card);
       setSource(res.source);
       setSteps({ heard: true, written: true, understood: true });

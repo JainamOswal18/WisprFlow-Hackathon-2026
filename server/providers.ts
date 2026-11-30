@@ -26,6 +26,9 @@ export const keys = {
   get geminiModel() {
     return env("GEMINI_MODEL") ?? "gemini-3.6-flash";
   },
+  get ttsModel() {
+    return env("ELEVENLABS_TTS_MODEL") ?? "eleven_multilingual_v2";
+  },
   get voiceId() {
     return env("ELEVENLABS_VOICE_ID") ?? "iP95p4xoKVk53GoZ742B";
   },
@@ -158,13 +161,20 @@ export async function speakElevenLabs(text: string, lang: string): Promise<Array
   const cacheKey = `${lang}|${text}`;
   const hit = ttsCache.get(cacheKey);
   if (hit) return hit;
+  const model = keys.ttsModel;
   const languageCode = lang.startsWith("en") ? "en" : "hi";
   const audio = await retrying(2, Date.now() + 12_000, (remaining) =>
     withTimeout(Math.min(remaining, 8000), async (signal) => {
       const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${keys.voiceId}?output_format=mp3_44100_64`, {
         method: "POST",
         headers: { "xi-api-key": key, "content-type": "application/json" },
-        body: JSON.stringify({ text, model_id: "eleven_flash_v2_5", language_code: languageCode }),
+        body: JSON.stringify({
+          text,
+          model_id: model,
+          // Only the v2.5 models accept a language code; multilingual v2 detects it from the text.
+          ...(model.includes("v2_5") ? { language_code: languageCode } : {}),
+          voice_settings: { stability: 0.5, similarity_boost: 0.8, style: 0.15, use_speaker_boost: true, speed: 1.0 },
+        }),
         signal,
       });
       if (!res.ok) {

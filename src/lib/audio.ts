@@ -72,8 +72,12 @@ export function recordUtterance(stream: MediaStream, opts: RecordOptions) {
     recorder.start(250);
 
     const started = performance.now();
-    const floorSamples: number[] = [];
+    // Rolling 3 s window of loudness; its quiet end (20th percentile) is the background noise.
+    const recent: number[] = [];
     let floor = 0.01;
+    // The speech threshold uses the quietest background seen so far, so it never climbs to speech level.
+    let vadFloor = Infinity;
+    let noisyFor = 0;
     let spoke = false;
     let loudFor = 0;
     let quietFor = 0;
@@ -93,16 +97,20 @@ export function recordUtterance(stream: MediaStream, opts: RecordOptions) {
         opts.onLevel?.(Math.min(1, rms * 6));
 
         const elapsed = now - started;
-        if (elapsed < 500) {
-          floorSamples.push(rms);
-        } else if (floorSamples.length) {
-          floorSamples.sort((a, b) => a - b);
-          floor = Math.max(0.004, floorSamples[Math.floor(floorSamples.length * 0.3)]);
-          floorSamples.length = 0;
-          const isNoisy = floor > 0.045;
+        recent.push(rms);
+        if (recent.length > 60) recent.shift();
+        if (recent.length >= 10) {
+          const sorted = [...recent].sort((a, b) => a - b);
+          floor = Math.max(0.004, sorted[Math.floor(sorted.length * 0.2)]);
+          vadFloor = Math.min(vadFloor, floor);
+        }
+        // Only call it noisy when even the pauses between words stay loud for 1.5 s.
+        if (recent.length >= 40) {
+          noisyFor = floor > 0.05 ? noisyFor + dt : Math.max(0, noisyFor - dt);
+          const isNoisy = noisy ? noisyFor > 500 : noisyFor > 1500;
           if (isNoisy !== noisy) opts.onNoisy?.((noisy = isNoisy));
         }
-        const threshold = Math.max(0.018, floor * 2.6);
+        const threshold = Math.max(0.018, (Number.isFinite(vadFloor) ? vadFloor : 0.01) * 2.6);
         if (rms > threshold) {
           loudFor += dt;
           quietFor = 0;

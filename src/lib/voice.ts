@@ -187,27 +187,58 @@ export const describeListenError = (e: unknown): { message: string; micBlocked: 
 // Speaking
 // ---------------------------------------------------------------------------
 
+/** Cloud voice is switched off for the session once the key or its quota fails, so replies never stall. */
+let cloudVoiceDown = false;
+const voiceCache = new Map<string, Blob>();
+
+async function fetchVoice(text: string, mode: LangMode): Promise<Blob | null> {
+  const cacheKey = `${mode}|${text}`;
+  const hit = voiceCache.get(cacheKey);
+  if (hit) return hit;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 7000);
+  try {
+    const res = await fetch("/api/speak", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text, lang: voiceLang(mode) }),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) {
+      if (res.status === 503 || res.status === 401 || res.status === 402 || res.status === 429) cloudVoiceDown = true;
+      return null;
+    }
+    const blob = await res.blob();
+    if (voiceCache.size > 60) voiceCache.delete(voiceCache.keys().next().value!);
+    voiceCache.set(cacheKey, blob);
+    return blob;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
 export async function speak(line: Line, mode: LangMode, cloudVoice: boolean): Promise<void> {
   stopSpeaking();
   const text = spoken(line, mode);
   if (!text.trim()) return;
-  if (cloudVoice) {
-    try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 6000);
-      const res = await fetch("/api/speak", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text, lang: voiceLang(mode) }),
-        signal: ctrl.signal,
-      });
-      clearTimeout(t);
-      if (res.ok) return await playAudio(await res.blob());
-    } catch {
-      /* fall back to the device voice */
+  if (cloudVoice && !cloudVoiceDown) {
+    const blob = await fetchVoice(text, mode);
+    if (blob) {
+      try {
+        return await playAudio(blob);
+      } catch {
+        /* autoplay blocked or decode failed: use the device voice */
+      }
     }
   }
   await speakDevice(text, voiceLang(mode));
+}
+
+/** Starts fetching a line's audio early so it plays the moment it is needed. */
+export function prefetchVoice(line: Line, mode: LangMode, cloudVoice: boolean) {
+  if (cloudVoice && !cloudVoiceDown) void fetchVoice(spoken(line, mode), mode);
 }
 
 // ---------------------------------------------------------------------------

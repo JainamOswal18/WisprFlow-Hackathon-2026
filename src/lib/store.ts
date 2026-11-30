@@ -9,10 +9,11 @@ export interface Settings {
   lang: LangMode;
   /** "auto" uses ElevenLabs when its key is set, else the browser. */
   engine: "auto" | "device";
-  cloudVoice: boolean;
+  /** Use the phone's own voice even when the ElevenLabs voice is available. */
+  phoneVoice: boolean;
   onboarded: boolean;
 }
-export const defaultSettings: Settings = { lang: "hinglish", engine: "auto", cloudVoice: false, onboarded: false };
+export const defaultSettings: Settings = { lang: "hinglish", engine: "auto", phoneVoice: false, onboarded: false };
 
 export const loadSettings = async (): Promise<Settings> => ({ ...defaultSettings, ...((await get("settings", db)) ?? {}) });
 export const saveSettings = (s: Settings) => set("settings", s, db);
