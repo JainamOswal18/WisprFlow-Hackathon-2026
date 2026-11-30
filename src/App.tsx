@@ -269,7 +269,7 @@ export default function App() {
               setAskTyped("");
             }}
           >
-            <input value={askTyped} onChange={(e) => setAskTyped(e.target.value)} placeholder="Sharma Cafe ke baare mein batao" />
+            <input value={askTyped} onChange={(e) => setAskTyped(e.target.value)} placeholder="Sharma Cafe ke baare mein batao" autoFocus />
             <button className="btn primary" type="submit">
               Ask
             </button>
