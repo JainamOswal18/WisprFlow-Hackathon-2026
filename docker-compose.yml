@@ -1,0 +1,16 @@
+services:
+  pichlibaat:
+    build: .
+    image: pichlibaat:latest
+    ports:
+      - "3000:3000"
+    # Every key is optional. With none set, the app uses the browser's speech
+    # recognition and the built-in parser, and shows "key not set" in Settings.
+    environment:
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+    restart: unless-stopped
