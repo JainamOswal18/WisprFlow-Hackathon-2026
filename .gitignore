@@ -7,3 +7,5 @@ dist-server
 .DS_Store
 *.log
 PichliBaat PRD*.md
+.env*
+!.env.example
