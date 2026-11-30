@@ -1,0 +1,9 @@
+# Only the app source is needed to build the live link.
+deliverables
+.env
+.env.*
+!.env.example
+PichliBaat PRD*.md
+node_modules
+dist
+dist-server
