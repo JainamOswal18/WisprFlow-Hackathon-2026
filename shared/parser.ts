@@ -507,7 +507,7 @@ export function parseNote(transcript: string, today: string): { card: LeadCard; 
 // Replies during read-back and gap filling
 // ---------------------------------------------------------------------------
 
-const YES = ["haan", "haa", "ha", "han", "hanji", "haanji", "ji haan", "ji", "sahi", "sahi hai", "theek", "theek hai", "thik", "thik hai", "correct", "yes", "yeah", "yep", "ok", "okay",
+const YES = ["haan", "haa", "ha", "han", "hmm", "hm", "mhm", "हम्म", "हूँ", "हूं", "ji haanji", "hanji", "haanji", "ji haan", "ji", "sahi", "sahi hai", "theek", "theek hai", "thik", "thik hai", "correct", "yes", "yeah", "yep", "ok", "okay",
   "bilkul", "barobar", "ho", "hoy", "perfect", "done", "save", "save karo", "हाँ", "हां", "हा", "हाँजी", "जी", "जी हाँ", "सही", "सही है", "ठीक", "ठीक है", "बिलकुल", "बरोबर", "होय", "हो", "ओके", "सेव"];
 const NO = ["nahi", "nahin", "nai", "na", "no", "nope", "galat", "wrong", "nako", "नहीं", "नही", "ना", "गलत", "नको", "नाही"];
 const SKIP = ["skip", "chhodo", "chodo", "छोड़ो", "छोडो", "nahi mila", "नहीं मिला", "pata nahi", "पता नहीं", "baad mein", "बाद में", "nahi hai", "नहीं है", "nahi pata", "मिळाला नाही"];

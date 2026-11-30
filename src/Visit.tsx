@@ -367,17 +367,26 @@ export default function Visit({ cfg, settings, demo, onSaved, onClose, onRestart
         if (r.kind === "patch" && r.patch.phone) await applyPatch({ phone: r.patch.phone }, ["phone"]);
         return r.kind === "patch" && !!r.patch.phone;
       };
+      let unclear = false;
       if (c().phone || (await askPhone())) {
-        for (let tries = 0; tries < 3 && c().phone; tries++) {
-          const ok = asReply(await askFor(confirmPhone(c().phone!), yesNo), "phone");
+        for (let tries = 0; tries < 4 && c().phone; tries++) {
+          const ok = asReply(await askFor(tries && unclear ? say(`Samjha nahi. ${confirmPhone(c().phone!).roman}`, `समझा नहीं। ${confirmPhone(c().phone!).deva}`, `Sorry? ${confirmPhone(c().phone!).en}`) : confirmPhone(c().phone!), yesNo), "phone");
+          unclear = false;
           if (ok.kind === "yes") break;
           if (ok.kind === "patch" && ok.patch.phone) {
             await applyPatch({ phone: ok.patch.phone }, ["phone"]);
             continue;
           }
+          // An unclear answer is asked again; only a clear "no" throws the number away.
+          if (ok.kind === "unknown") {
+            unclear = true;
+            continue;
+          }
           setCard({ ...c(), phone: null });
-          if (tries < 2 && !(await askPhone())) break;
+          if (tries < 3 && !(await askPhone())) break;
         }
+        // Never keep a number the user did not confirm.
+        if (unclear) setCard({ ...c(), phone: null });
       }
       setHighlight([]);
 
