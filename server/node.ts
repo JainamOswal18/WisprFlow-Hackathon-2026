@@ -21,7 +21,7 @@ root.get("*", serveStatic({ path: "./dist/index.html" }));
 const port = Number(process.env.PORT ?? 3000);
 serve({ fetch: root.fetch, port, hostname: "0.0.0.0" }, () => {
   const has = (k: string) => (process.env[k] && !process.env[k]!.startsWith("your-") ? "set" : "key not set");
-  console.log(`PichliBaat running on http://localhost:${port}`);
+  console.log(`Conversly running on http://localhost:${port}`);
   console.log(`  Speech-to-text  ElevenLabs: ${has("ELEVENLABS_API_KEY")} | Groq Whisper: ${has("GROQ_API_KEY")} | always: browser speech recognition`);
   console.log(`  Lead card       Groq: ${has("GROQ_API_KEY")} | Gemini: ${has("GEMINI_API_KEY")} | always: rule-based parser`);
 });

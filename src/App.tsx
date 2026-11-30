@@ -209,15 +209,15 @@ export default function App() {
     <div className="home">
       <header className="top">
         <div className="brand">
-          <span className="brand-name">PichliBaat</span>
-          <span className="brand-sub">पिछली बात · voice notes for field sales</span>
+          <span className="brand-name">Conversly</span>
+          <span className="brand-sub">Voice memory for field sales</span>
         </div>
         <button className="icon-btn" onClick={() => setShowSettings(true)} aria-label="Settings and voice status">
           {Icon.gear(22)}
         </button>
       </header>
 
-      {cfgError && <div className="banner warn">Can't reach the PichliBaat server. Voice still works with your browser; cards are filled on this device.</div>}
+      {cfgError && <div className="banner warn">Can't reach the Conversly server. Voice still works with your browser; cards are filled on this device.</div>}
       {pending > 0 && (
         <div className="banner warn">
           {pending} note{pending > 1 ? "s" : ""} recorded offline. They'll be processed when you're back online.
@@ -238,7 +238,7 @@ export default function App() {
 
       <section className="ask">
         <div className="ask-row">
-          <button className={`ask-mic ${asking === "listening" ? "on" : ""}`} onClick={startAsk} aria-label={asking === "listening" ? "Stop listening" : "Ask PichliBaat"}>
+          <button className={`ask-mic ${asking === "listening" ? "on" : ""}`} onClick={startAsk} aria-label={asking === "listening" ? "Stop listening" : "Ask Conversly"}>
             {asking === "listening" ? Icon.stop(22) : Icon.mic(22)}
           </button>
           <div className="ask-text">
@@ -308,7 +308,7 @@ export default function App() {
               <strong>Speak after each visit.</strong> 20 seconds, in your own words, between shops.
             </li>
             <li>
-              <strong>Check the card by voice.</strong> PichliBaat reads it back. Say “haan”, or fix one thing: “nahi, Friday”.
+              <strong>Check the card by voice.</strong> Conversly reads it back. Say “haan”, or fix one thing: “nahi, Friday”.
             </li>
             <li>
               <strong>Ask before you go back.</strong> “Sharma Cafe ke baare mein batao” plays a short recap.
@@ -518,7 +518,7 @@ function SettingsSheet({
             </button>
           ))}
         </div>
-        <p className="muted small">PichliBaat answers in this language. Cloud speech understands mixed languages on its own.</p>
+        <p className="muted small">Conversly answers in this language. Cloud speech understands mixed languages on its own.</p>
       </div>
 
       <div className="setting">
@@ -541,7 +541,7 @@ function SettingsSheet({
             <dd>{engine === "cloud" ? "Cloud speech" : engine === "device" ? "This browser's speech recognition" : "Typing only (no speech support)"}</dd>
           </div>
         </dl>
-        {!cfg?.stt.keySet && <p className="muted small">With no key set, PichliBaat uses your browser's speech recognition. Add keys in .env for better Hinglish accuracy.</p>}
+        {!cfg?.stt.keySet && <p className="muted small">With no key set, Conversly uses your browser's speech recognition. Add keys in .env for better Hinglish accuracy.</p>}
       </div>
 
       <div className="setting">

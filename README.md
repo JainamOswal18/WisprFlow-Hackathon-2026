@@ -1,6 +1,6 @@
-# PichliBaat (पिछली बात)
+# Conversly 
 
-**A voice-first memory for India's field salespeople.** After each shop visit, speak a 20-second note in Hinglish, Hindi, Marathi or English. PichliBaat turns it into a lead card, reads it back so you can fix it by voice, and plays a short recap before you go back.
+**A voice-first memory for India's field salespeople.** After each shop visit, speak a 20-second note in Hinglish, Hindi, Marathi or English. Conversly turns it into a lead card, reads it back so you can fix it by voice, and plays a short recap before you go back.
 
 Built for **Build for Bharat, Round 2** · Theme: *Livelihoods and small business*
 
@@ -17,7 +17,7 @@ docker compose up
 Open **http://localhost:3000** in Chrome.
 
 - No `.env` and no API keys are needed. The main screen loads, and **Settings** shows `key not set` for each cloud provider.
-- Without keys, PichliBaat uses the browser's own speech recognition and voice, and a built-in parser for Hinglish, Hindi and Marathi.
+- Without keys, Conversly uses the browser's own speech recognition and voice, and a built-in parser for Hinglish, Hindi and Marathi.
 - **No mic?** Tap **Play the demo visit**. It plays a recorded Hinglish note and runs the whole loop. You can answer by voice, by tapping, or by typing.
 
 ### Optional keys (better accuracy)
@@ -33,7 +33,7 @@ Copy `.env.example` to `.env` and fill in any of these, then run `docker compose
 ## The voice loop
 
 1. **Speak the note.** Tap the red mic: *"Sharma Cafe se abhi nikla. Rahul bhai owner hai. Interested hai lekin menu Marathi mein chahiye. Thursday 4 baje ke baad aana hai."* A live waveform shows it is listening. Recording stops on its own when you go quiet.
-2. **Lead card.** Shop, contact and role, who decides, status, objections, what they asked for, what you promised, follow-up resolved to a real date, and phone. Anything you didn't say stays blank. PichliBaat never guesses.
+2. **Lead card.** Shop, contact and role, who decides, status, objections, what they asked for, what you promised, follow-up resolved to a real date, and phone. Anything you didn't say stays blank. Conversly never guesses.
 3. **Read-back.** *"Sharma Cafe, Rahul bhai. Interested hai, menu in Marathi. Follow-up Guruvaar, 3 December shaam 4 baje ke baad. Sahi hai?"*
 4. **Correct by voice.** Say *"haan"*, or fix one thing: *"nahi, Friday"*. Only that field changes, is highlighted, and is read again.
 5. **Fill the gaps.** Missing fields are asked one at a time: *"Kab aana hai?"* (with Kal / Parso / Is hafte buttons), *"Phone number mila?"*. Digits are read back in groups of three before saving.
@@ -46,7 +46,7 @@ Every voice step also works by tapping or typing.
 
 ## How it handles real conditions
 
-| Situation | What PichliBaat does |
+| Situation | What Conversly does |
 | --- | --- |
 | Noisy market | Measures background noise and shows a yellow **Bahut shor hai** banner. Names, numbers and dates are always read back. |
 | Hinglish or Marathi mixed with English | Scribe v2 detects the language per request. The parser understands Devanagari and Roman script (गुरुवार / guruvaar / Thursday, चार बजे / chaar baje / 4 pm, उद्या / kal). |
@@ -97,6 +97,6 @@ shared/   parser.ts (rule-based extraction, replies, commands), types.ts
 server/   app.ts (routes, merge), providers.ts (ElevenLabs, Groq, Gemini), node.ts (static + API)
 src/      App.tsx (home, ask, lead, settings), Visit.tsx (voice loop), components.tsx, styles.css
 src/lib/  audio.ts (recorder + VAD), speech.ts (browser STT/TTS), voice.ts (engine switch),
-          lines.ts (everything PichliBaat says, in Hinglish / Hindi / Marathi / English), store.ts
+          lines.ts (everything Conversly says, in Hinglish / Hindi / Marathi / English), store.ts
 api/      Vercel entry for the live link (same Hono app)
 ```

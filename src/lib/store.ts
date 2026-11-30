@@ -2,7 +2,7 @@ import { createStore, del, get, set } from "idb-keyval";
 import { nameScore } from "../../shared/parser";
 import type { Lead, LeadCard } from "../../shared/types";
 
-const db = createStore("pichlibaat", "kv");
+const db = createStore("conversly", "kv");
 
 export type LangMode = "hinglish" | "hi" | "mr" | "en";
 export interface Settings {

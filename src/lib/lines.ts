@@ -1,5 +1,5 @@
 /**
- * Everything PichliBaat says, in three registers:
+ * Everything Conversly says, in three registers:
  *   roman: Hinglish in Roman script, shown on screen in Hinglish mode
  *   deva:  Hindi/Marathi in Devanagari, which Indian device voices pronounce far better
  *   en:    Indian English

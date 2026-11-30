@@ -1,7 +1,7 @@
 services:
-  pichlibaat:
+  conversly:
     build: .
-    image: pichlibaat:latest
+    image: conversly:latest
     ports:
       - "3000:3000"
     # Every key is optional. With none set, the app uses the browser's speech

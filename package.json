@@ -1,9 +1,9 @@
 {
-  "name": "pichlibaat",
+  "name": "conversly",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "PichliBaat: voice-first memory for India's field salespeople",
+  "description": "Conversly: voice-first memory for India's field salespeople",
   "scripts": {
     "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",
     "dev:web": "vite",
